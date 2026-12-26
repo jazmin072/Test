@@ -1638,3 +1638,6 @@ html body .free-book-feature,
 html body .book-hero {grid-template-columns:minmax(0,1fr)!important;}
 html body .book-hero>img {display:none!important;}
 html body figure:has(>a>img):not(.moment-illustrated) {background-image:none!important;}
+
+/* No chibi sprite or other account avatar artwork; character names remain selectable. */
+html body .avatar-art {display:none!important;background-image:none!important;}
