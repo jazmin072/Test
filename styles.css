@@ -1593,3 +1593,48 @@ body.lore-explorer .new-plu-spoiler{display:block}
 .new-plu-gallery figcaption{padding:10px 13px;text-align:center;color:#e5c8f5;font-size:.88rem}
 .new-plu-footnote{font-size:.8rem;color:#b9a7c5}
 @media(max-width:620px){.new-plu-spoiler{padding:0 14px}.new-plu-gallery{grid-template-columns:1fr}.new-plu-gallery img{height:auto;max-height:650px}.new-plu-secret>summary{padding:20px 14px}}
+
+
+/* Artwork-free edition: December 2026. The source artwork stays in Git history. */
+html body img,
+html body picture,
+html body video,
+html body canvas,
+html body model-viewer,
+html body object[type^="image/"],
+html body embed[type^="image/"],
+html body .book-art,
+html body .free-book-cover,
+html body .approved-race-art,
+html body .codex-sprite-portrait,
+html body .dragon-model-cell,
+html body .codex-portrait,
+html body .portrait-gallery,
+html body .artwork-grid,
+html body .gallery-section,
+html body .artwork-section,
+html body .new-plu-gallery,
+html body .reyla-era-grid,
+html body .gallery-dialog,
+html body .game-collection,
+html body #game-gallery,
+html body #art,
+html body #artwork,
+html body #gallery,
+html body .artwork-placeholder-notice,
+html body .gallery-notice {display:none!important;}
+html body::before,
+html body::after,
+html body .cosmos,
+html body .game-hero::before,
+html body [style*="url("] {background-image:none!important;}
+html body .game-hero::before {background:linear-gradient(135deg,#24142e,#0e0a1c)!important;}
+html body .cosmos {background:radial-gradient(ellipse at top,#302142,#0b0717)!important;}
+html body .illustrated-hero {min-height:0!important;height:auto!important;padding:clamp(32px,6vw,78px) 16px!important;}
+html body .illustrated-hero .hero-copy {position:relative!important;max-width:900px!important;margin:0 auto!important;padding:0!important;}
+html body .illustrated-hero .hero-accessible-title {position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;white-space:normal!important;margin:0 auto 22px!important;}
+html body .story-intro,
+html body .free-book-feature,
+html body .book-hero {grid-template-columns:minmax(0,1fr)!important;}
+html body .book-hero>img {display:none!important;}
+html body figure:has(>a>img):not(.moment-illustrated) {background-image:none!important;}
