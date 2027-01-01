@@ -144,7 +144,24 @@ const supportingPortraits={
  iven:'assets/supporting/iven.png',
  maera:'assets/maera/maera-approved.webp'
 };
+/* Author-supplied character studies restored January 2027. The original images remain intact. */
+const restoredCharacterPortraits={
+ plu:'assets/characters/2027-plu.webp',
+ talula:'assets/characters/2027-talula.webp',
+ ray:'assets/characters/2027-ray.webp',
+ selena:'assets/characters/2027-selena.webp',
+ breni:'assets/characters/2027-breni.webp',
+ taylor:'assets/characters/2027-taylor.webp'
+};
+function restoredPortraitMarkup(c){
+ const src=restoredCharacterPortraits[c.id]||(c.id==='reyla'?c.image:null);
+ if(!src)return '';
+ return '<figure class="restored-profile-portrait"><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img src="'+src+'" alt="Official character artwork of '+c.name+'" loading="lazy" decoding="async"></a><figcaption>'+c.name+' · Original character artwork</figcaption></figure>';
+}
 function characterArtMarkup(c){
+ if(restoredCharacterPortraits[c.id]){
+  return '<img class="restored-character-portrait restored-'+c.id+'" src="'+restoredCharacterPortraits[c.id]+'" alt="" loading="lazy" decoding="async"><span class="character-symbol" hidden>'+c.symbol+'</span>';
+ }
  if(supportingPortraits[c.id]){
   return '<img class="supporting-full-figure" src="'+supportingPortraits[c.id]+'" alt="" loading="lazy">';
  }
@@ -193,7 +210,7 @@ function showCharacterProfile(id,{focus=true,trigger=null}={}){
  activeProfile=id;
  if(trigger)profileTrigger=trigger;
  detail.hidden=false;
- detail.innerHTML='<button class="detail-close" aria-label="Close profile">×</button><h3 tabindex="-1">'+c.name+'</h3><p>'+c.subtitle+'</p><div class="split"><div><h4>Biography</h4><p>'+c.overview+'</p>'+(spoiler?'<p><strong>Appearances:</strong> '+c.books.join(', ')+'</p>':'')+'</div><div><h4>Key abilities & traits</h4><ul>'+c.abilities.map(a=>'<li>'+a+'</li>').join('')+'</ul><h4>Profile</h4><div class="stats">'+characterFactRows(c)+'</div></div>'+(id==='plu'?pluAppearanceMarkup():'')+(id==='maera'?'<section class="maera-profile-gallery" aria-label="Maera portrait"><h4>Maera</h4><div class="maera-profile-images"><a href="/assets/maera/maera-approved.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/maera/maera-approved.webp" alt="Maera seated with her travelling pack and tools" loading="lazy"></a></div><p><a href="/maera.html">Read Maera’s full standalone profile →</a> · <a href="/#creature-chimeras">Explore Chimeras →</a></p></section>':'')+'</div>';
+ detail.innerHTML='<button class="detail-close" aria-label="Close profile">×</button><h3 tabindex="-1">'+c.name+'</h3><p>'+c.subtitle+'</p>'+restoredPortraitMarkup(c)+'<div class="split"><div><h4>Biography</h4><p>'+c.overview+'</p>'+(spoiler?'<p><strong>Appearances:</strong> '+c.books.join(', ')+'</p>':'')+'</div><div><h4>Key abilities & traits</h4><ul>'+c.abilities.map(a=>'<li>'+a+'</li>').join('')+'</ul><h4>Profile</h4><div class="stats">'+characterFactRows(c)+'</div></div>'+(id==='plu'?pluAppearanceMarkup():'')+(id==='maera'?'<section class="maera-profile-gallery" aria-label="Maera portrait"><h4>Maera</h4><div class="maera-profile-images"><a href="/assets/maera/maera-approved.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/maera/maera-approved.webp" alt="Maera seated with her travelling pack and tools" loading="lazy"></a></div><p><a href="/maera.html">Read Maera’s full standalone profile →</a> · <a href="/#creature-chimeras">Explore Chimeras →</a></p></section>':'')+'</div>';
  if(focus){detail.scrollIntoView({block:'start'});detail.querySelector('h3').focus({preventScroll:true})}
 }
 function renderCharacters(filter='all'){
